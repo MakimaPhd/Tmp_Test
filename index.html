@@ -3,24 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>今晚吃什么 🍽️</title>
+<title>暂别论文，去哪儿？</title>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
   :root {
-    --pink: #f472b6;
-    --rose: #fb7185;
-    --deep: #be185d;
-    --soft: #fdf2f8;
+    --orange: #c97c3a;
+    --orange-dark: #a0601e;
+    --green: #2d5016;
+    --green-light: #4a7a28;
+    --bg: #faf9f6;
     --card: #ffffff;
-    --text: #1f2937;
-    --muted: #9ca3af;
+    --card-warm: #f5f0e8;
+    --text: #3d2b1f;
+    --muted: #8a7060;
+    --border: #e8ddd0;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
-    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #ffe4e6 100%);
+    background: linear-gradient(160deg, #faf9f6 0%, #f3ede4 50%, #ede4d8 100%);
     min-height: 100vh;
     color: var(--text);
     overflow-x: hidden;
@@ -29,7 +32,7 @@
   .screen {
     display: none;
     min-height: 100vh;
-    padding: 24px 20px 40px;
+    padding: 24px 20px 48px;
     animation: fadeIn 0.4s ease;
   }
   .screen.active { display: flex; flex-direction: column; }
@@ -44,56 +47,52 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 20px;
+    gap: 22px;
   }
-  .cover-emoji { font-size: 72px; animation: bounce 2s infinite; }
-  @keyframes bounce {
+  .cover-emoji { font-size: 72px; animation: float 3s ease-in-out infinite; }
+  @keyframes float {
     0%,100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
   }
   .cover-title {
     font-size: 28px;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--deep), var(--rose));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--orange-dark);
     line-height: 1.3;
   }
   .cover-sub {
     font-size: 15px;
-    color: #6b7280;
-    line-height: 1.7;
+    color: var(--muted);
+    line-height: 1.8;
     max-width: 300px;
   }
   .cover-hint {
     font-size: 13px;
     color: var(--muted);
-    background: white;
+    background: var(--card);
     border-radius: 20px;
-    padding: 8px 16px;
-    border: 1px solid #fce7f3;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
   }
 
   /* ── BUTTON ── */
   .btn-main {
-    background: linear-gradient(135deg, var(--pink), var(--rose));
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
     color: white;
     border: none;
     border-radius: 50px;
-    padding: 16px 48px;
+    padding: 16px 52px;
     font-size: 17px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(244,114,182,0.4);
+    box-shadow: 0 8px 24px rgba(201,124,58,0.35);
     transition: transform 0.15s, box-shadow 0.15s;
     letter-spacing: 0.5px;
   }
-  .btn-main:active { transform: scale(0.96); box-shadow: 0 4px 12px rgba(244,114,182,0.3); }
+  .btn-main:active { transform: scale(0.96); box-shadow: 0 4px 12px rgba(201,124,58,0.25); }
 
   /* ── PROGRESS ── */
-  .progress-wrap {
-    margin-bottom: 28px;
-  }
+  .progress-wrap { margin-bottom: 28px; }
   .progress-label {
     display: flex;
     justify-content: space-between;
@@ -103,13 +102,13 @@
   }
   .progress-bar {
     height: 6px;
-    background: #fce7f3;
+    background: var(--border);
     border-radius: 10px;
     overflow: hidden;
   }
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--pink), var(--rose));
+    background: linear-gradient(90deg, var(--orange), var(--orange-dark));
     border-radius: 10px;
     transition: width 0.4s ease;
   }
@@ -119,7 +118,7 @@
   .q-number {
     font-size: 12px;
     font-weight: 600;
-    color: var(--pink);
+    color: var(--orange);
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -129,17 +128,18 @@
     font-weight: 800;
     line-height: 1.4;
     margin-bottom: 6px;
+    color: var(--text);
   }
   .q-sub {
     font-size: 13px;
-    color: #9ca3af;
+    color: var(--muted);
     margin-bottom: 28px;
     font-style: italic;
   }
   .options { display: flex; flex-direction: column; gap: 12px; }
   .option {
-    background: white;
-    border: 2px solid #fce7f3;
+    background: var(--card);
+    border: 2px solid var(--border);
     border-radius: 16px;
     padding: 16px 18px;
     cursor: pointer;
@@ -150,25 +150,25 @@
   }
   .option:active { transform: scale(0.98); }
   .option.selected {
-    border-color: var(--pink);
-    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
-    box-shadow: 0 4px 16px rgba(244,114,182,0.2);
+    border-color: var(--orange);
+    background: linear-gradient(135deg, #faf7f2, #f5ebe0);
+    box-shadow: 0 4px 16px rgba(201,124,58,0.18);
   }
   .opt-emoji { font-size: 28px; flex-shrink: 0; }
   .opt-text { flex: 1; }
-  .opt-label { font-size: 16px; font-weight: 700; }
+  .opt-label { font-size: 16px; font-weight: 700; color: var(--text); }
   .opt-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .opt-check {
     width: 22px; height: 22px;
     border-radius: 50%;
-    border: 2px solid #e5e7eb;
+    border: 2px solid var(--border);
     flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     transition: all 0.2s;
   }
   .option.selected .opt-check {
-    background: var(--pink);
-    border-color: var(--pink);
+    background: var(--orange);
+    border-color: var(--orange);
   }
   .option.selected .opt-check::after {
     content: '✓';
@@ -180,7 +180,7 @@
   .btn-next {
     margin-top: 28px;
     width: 100%;
-    background: linear-gradient(135deg, var(--pink), var(--rose));
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
     color: white;
     border: none;
     border-radius: 50px;
@@ -188,7 +188,7 @@
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(244,114,182,0.35);
+    box-shadow: 0 6px 20px rgba(201,124,58,0.3);
     transition: all 0.2s;
     opacity: 0.4;
     pointer-events: none;
@@ -203,51 +203,63 @@
     text-align: center;
     gap: 20px;
   }
-  .loading-emoji { font-size: 56px; animation: spin 1.5s linear infinite; }
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  .loading-emoji { font-size: 56px; animation: think 1.2s ease-in-out infinite alternate; }
+  @keyframes think {
+    from { transform: rotate(-8deg) scale(1); }
+    to { transform: rotate(8deg) scale(1.08); }
   }
-  .loading-text { font-size: 18px; font-weight: 700; color: var(--deep); }
-  .loading-sub { font-size: 14px; color: var(--muted); }
+  .loading-text { font-size: 18px; font-weight: 700; color: var(--orange-dark); }
+  .loading-sub { font-size: 14px; color: var(--muted); line-height: 1.7; }
 
   /* ── RESULT ── */
   #result { justify-content: flex-start; }
   .result-header { text-align: center; margin-bottom: 28px; }
-  .result-emoji { font-size: 52px; margin-bottom: 8px; }
+  .result-emoji { font-size: 48px; margin-bottom: 8px; }
   .result-title {
     font-size: 24px;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--deep), var(--rose));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--orange-dark);
   }
   .result-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
 
-  .restaurant-card {
-    background: white;
+  /* 分段标题 */
+  .section-divider {
+    text-align: center;
+    margin: 8px 0 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .section-divider span {
+    background: var(--card-warm);
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .spot-card {
+    background: var(--card);
     border-radius: 20px;
     padding: 20px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    border: 2px solid #fce7f3;
+    box-shadow: 0 4px 20px rgba(61,43,31,0.07);
+    border: 2px solid var(--border);
     position: relative;
     overflow: hidden;
     cursor: pointer;
     transition: all 0.2s;
   }
-  .restaurant-card:active { transform: scale(0.98); }
-  .restaurant-card.chosen {
-    border-color: var(--pink);
-    box-shadow: 0 6px 24px rgba(244,114,182,0.25);
-    background: linear-gradient(135deg, #fff, #fdf2f8);
+  .spot-card:active { transform: scale(0.98); }
+  .spot-card.chosen {
+    border-color: var(--orange);
+    box-shadow: 0 6px 24px rgba(201,124,58,0.22);
+    background: linear-gradient(135deg, #fff, #faf7f2);
   }
-  .restaurant-card::before {
+  .spot-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--pink), var(--rose));
+    background: linear-gradient(90deg, var(--orange), var(--green-light));
   }
   .card-select-badge {
     display: none;
@@ -255,22 +267,22 @@
     top: 14px; left: 16px;
     width: 22px; height: 22px;
     border-radius: 50%;
-    background: var(--pink);
+    background: var(--orange);
     align-items: center; justify-content: center;
     color: white; font-size: 13px; font-weight: 700;
   }
-  .restaurant-card.chosen .card-select-badge { display: flex; }
+  .spot-card.chosen .card-select-badge { display: flex; }
   .card-rank {
     position: absolute;
     top: 14px; right: 16px;
     font-size: 11px;
     font-weight: 700;
-    color: var(--pink);
-    background: #fdf2f8;
+    color: var(--orange-dark);
+    background: var(--card-warm);
     padding: 3px 10px;
     border-radius: 20px;
   }
-  .card-name { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  .card-name { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
   .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .tag {
     font-size: 11px;
@@ -278,30 +290,50 @@
     border-radius: 20px;
     font-weight: 600;
   }
-  .tag-pink { background: #fdf2f8; color: var(--deep); }
-  .tag-green { background: #f0fdf4; color: #166534; }
-  .tag-blue { background: #eff6ff; color: #1d4ed8; }
+  .tag-warm { background: #fdf0e0; color: #7c4a1e; }
+  .tag-green { background: #edf5e6; color: #2d5016; }
+  .tag-blue { background: #e8f0f8; color: #1a3d6b; }
 
   .card-info { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .info-row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .info-icon { font-size: 16px; width: 20px; text-align: center; }
   .info-label { color: var(--muted); flex-shrink: 0; }
-  .info-val { font-weight: 600; }
+  .info-val { font-weight: 600; color: var(--text); }
 
   .card-reason {
-    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    background: var(--card-warm);
     border-radius: 12px;
     padding: 12px 14px;
     font-size: 13px;
     line-height: 1.6;
-    color: #4b5563;
-    border-left: 3px solid var(--pink);
+    color: #5a4030;
+    border-left: 3px solid var(--orange);
   }
+
+  /* 两段流程中间按钮 */
+  .btn-continue {
+    margin: 8px 0 32px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(45,80,22,0.25);
+    transition: all 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .btn-continue.ready { opacity: 1; pointer-events: auto; }
+  .btn-continue:active { transform: scale(0.98); }
 
   .btn-confirm {
     margin-top: 8px;
     width: 100%;
-    background: linear-gradient(135deg, var(--pink), var(--rose));
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
     color: white;
     border: none;
     border-radius: 50px;
@@ -309,7 +341,7 @@
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(244,114,182,0.35);
+    box-shadow: 0 6px 20px rgba(201,124,58,0.3);
     transition: all 0.2s;
     opacity: 0.4;
     pointer-events: none;
@@ -319,11 +351,11 @@
 
   .result-footer {
     text-align: center;
-    margin-top: 8px;
+    margin-top: 12px;
     padding: 16px;
     font-size: 13px;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.8;
   }
 </style>
 </head>
@@ -331,25 +363,25 @@
 
 <!-- ══ COVER ══ -->
 <div id="cover" class="screen active">
-  <div class="cover-emoji">🍽️</div>
-  <div class="cover-title">今晚，我们去哪吃？</div>
+  <div class="cover-emoji">☕</div>
+  <div class="cover-title">暂别论文，<br>去哪儿？</div>
   <div class="cover-sub">
-    4个小问题，帮你找到<br>
-    <strong>最适合今晚的餐厅</strong> ✨
+    假期出来透透气<br>
+    几个问题帮你选个好去处
   </div>
-  <div class="cover-hint">⏱ 大概需要 30 秒，比选衣服快多了</div>
-  <button class="btn-main" onclick="startQuiz()">开始选择 →</button>
+  <div class="cover-hint">📍 北大周边 · 五道口 · 中关村一带</div>
+  <button class="btn-main" onclick="startQuiz()">开始选 →</button>
 </div>
 
 <!-- ══ QUIZ ══ -->
 <div id="quiz" class="screen">
   <div class="progress-wrap">
     <div class="progress-label">
-      <span id="prog-text">第 1 题 / 共 4 题</span>
-      <span id="prog-pct">25%</span>
+      <span id="prog-text">第 1 题</span>
+      <span id="prog-pct">—</span>
     </div>
     <div class="progress-bar">
-      <div class="progress-fill" id="prog-fill" style="width:25%"></div>
+      <div class="progress-fill" id="prog-fill" style="width:20%"></div>
     </div>
   </div>
   <div class="q-number" id="q-number">QUESTION 01</div>
@@ -361,23 +393,39 @@
 
 <!-- ══ LOADING ══ -->
 <div id="loading" class="screen">
-  <div class="loading-emoji">🔮</div>
-  <div class="loading-text">正在为你算命中…</div>
-  <div class="loading-sub">综合你的口味、氛围偏好<br>以及今晚的星座运势（开玩笑的）</div>
+  <div class="loading-emoji">🤔</div>
+  <div class="loading-text">想一下…</div>
+  <div class="loading-sub">比选研究方向容易多了</div>
 </div>
 
 <!-- ══ RESULT ══ -->
 <div id="result" class="screen">
   <div class="result-header">
-    <div class="result-emoji">🎉</div>
-    <div class="result-title" id="result-title">为你找到了！</div>
-    <div class="result-sub" id="result-sub">根据你的选择，这几家最适合今晚</div>
+    <div class="result-emoji" id="result-emoji">✨</div>
+    <div class="result-title" id="result-title">找到了</div>
+    <div class="result-sub" id="result-sub">根据你的选择，这几个地方不错</div>
   </div>
-  <div id="cards"></div>
-  <button id="btn-confirm" class="btn-confirm" onclick="confirmRestaurant()">就选这家！💘</button>
-  <div class="result-footer">
-    📍 以上餐厅均在知春路紫金附近<br>
-    👆 点选你最想去的一家，再提交给他
+
+  <!-- 咖啡段 -->
+  <div id="coffee-section" style="display:none">
+    <div class="section-divider"><span>☕ 先去喝咖啡</span></div>
+    <div id="coffee-cards"></div>
+    <button id="btn-continue" class="btn-continue" onclick="continueToFood()">
+      选好了，看看晚点去哪吃 →
+    </button>
+  </div>
+
+  <!-- 餐厅段 -->
+  <div id="food-section" style="display:none">
+    <div id="food-section-divider" class="section-divider"><span>🍜 吃饭</span></div>
+    <div id="food-cards"></div>
+  </div>
+
+  <button id="btn-confirm" class="btn-confirm" style="display:none" onclick="confirmRestaurant()">就去这儿！</button>
+
+  <div class="result-footer" id="result-footer">
+    📍 以上地点均在北大周边 5 km 范围内<br>
+    建议提前确认营业时间
   </div>
 </div>
 
@@ -386,220 +434,330 @@
   emailjs.init('qhhBU5iHfuYnBnDRz');
 })();
 
-// ── 问题数据 ──
-const questions = [
+// ══ 问题定义 ══
+// mode: 'all' | 'coffee' | 'food' | 'coffee_food'
+// segment: 'shared'（所有路线都问）| 'coffee'（咖啡路线专用）| 'food'（吃饭路线专用）| 'second_food'（咖啡+饭的第二段）
+
+const ALL_QUESTIONS = [
+  // Q0 — 时间段（第一题）
   {
+    id: 'time_slot',
     number: '01',
-    text: '你的口味星人是哪一派？',
-    sub: '（认真的，这很重要，比星座准多了）',
+    text: '论文已经很好了，今天可以休息一下..',
+    sub: '（大致时间就好）',
+    segment: 'shared',
     options: [
-      { emoji: '🥩', label: '肉食主义者', desc: '无肉不欢，素菜是摆设', value: 'meat' },
-      { emoji: '🥗', label: '清淡派', desc: '吃得清爽，心情才好', value: 'light' },
-      { emoji: '🍣', label: '日料控', desc: '刺身寿司，人生巅峰', value: 'japanese' },
-      { emoji: '🌶️', label: '微辣爱好者', desc: '不辣不香，但今天要优雅', value: 'spicy' },
+      { emoji: '🌤️', label: '午后', desc: '12:00 – 15:00', value: 'afternoon' },
+      { emoji: '🌇', label: '下午', desc: '15:00 – 18:00', value: 'evening' },
+      { emoji: '🌆', label: '傍晚以后', desc: '18:00 以后', value: 'night' },
     ]
   },
+
+  // Q1 — 活动类型
   {
+    id: 'mode',
     number: '02',
-    text: '今晚你想要什么氛围？',
-    sub: '（选错了也没关系，反正你最好看）',
+    text: '今天的计划是？',
+    sub: '（咖啡还是饭，或者两者都要）',
+    segment: 'shared',
     options: [
-      { emoji: '🕯️', label: '浪漫烛光', desc: '昏黄灯光，轻声细语', value: 'romantic' },
-      { emoji: '🌿', label: '轻松文艺', desc: '有点小资，不太正式', value: 'casual' },
-      { emoji: '🎵', label: '精致安静', desc: '能好好聊天，不用扯着嗓子', value: 'quiet' },
+      { emoji: '☕', label: '先喝杯咖啡', desc: '找个地方坐坐，轻松聊聊', value: 'coffee' },
+      { emoji: '🍜', label: '直接去吃饭', desc: '找家好馆子，边吃边聊', value: 'food' },
+      { emoji: '☕🍜', label: '咖啡 + 吃饭', desc: '先坐坐，再找地方吃', value: 'coffee_food' },
+    ]
+  },
+
+  // ── 咖啡问题 ──
+  {
+    id: 'cafe_vibe',
+    number: '02',
+    text: '想要什么氛围？',
+    sub: '（选一个最接近的感觉）',
+    segment: 'coffee',
+    options: [
+      { emoji: '📚', label: '安静，适合聊天', desc: '不嘈杂，能好好说话', value: 'quiet' },
+      { emoji: '🌿', label: '有点人气，活跃一些', desc: '不冷清，有点氛围感', value: 'lively' },
+      { emoji: '🎨', label: '有特色，设计感强', desc: '值得一逛，不只是喝咖啡', value: 'unique' },
     ]
   },
   {
+    id: 'cafe_duration',
     number: '03',
-    text: '今晚打算聊多久？',
-    sub: '（这道题没有正确答案，但有最优解）',
+    text: '打算待多久？',
+    sub: '（大概估一下）',
+    segment: 'coffee',
     options: [
-      { emoji: '⚡', label: '快节奏，1小时内', desc: '吃完还有别的安排 😏', value: 'fast' },
-      { emoji: '🌙', label: '慢慢来，2小时+', desc: '话多，故事多，时间多', value: 'slow' },
+      { emoji: '⚡', label: '一小时左右', desc: '快快喝完，轻松聊聊', value: 'short' },
+      { emoji: '🌙', label: '两三小时，慢慢坐', desc: '话多，不着急', value: 'long' },
+      { emoji: '🎲', label: '随缘，走着瞧', desc: '反正今天没别的安排', value: 'flexible' },
+    ]
+  },
+
+  // ── 吃饭问题 ──
+  {
+    id: 'food_cuisine',
+    number: '—',  // 动态设置
+    text: '口味方向？',
+    sub: '（今天想吃哪类）',
+    segment: 'food',
+    options: [
+      { emoji: '🍣', label: '日料 / 和食', desc: '刺身、寿司或烤肉', value: 'japanese' },
+      { emoji: '🦆', label: '北京菜 / 烤鸭', desc: '本地风味，有腔调', value: 'beijing' },
+      { emoji: '🥗', label: '清淡 / 江南 / 粤菜', desc: '吃得清爽', value: 'light' },
+      { emoji: '🌶️', label: '微辣 / 川湘 / 泰', desc: '有点刺激，但不过分', value: 'spicy' },
     ]
   },
   {
-    number: '04',
-    text: '有没有不吃的东西？',
-    sub: '（诚实作答，这关系到今晚的幸福指数）',
+    id: 'food_pace',
+    number: '—',
+    text: '今天吃饭的节奏？',
+    sub: '（随便聊聊就好）',
+    segment: 'food',
     options: [
-      { emoji: '🐄', label: '不吃牛肉', desc: '牛牛太可爱了', value: 'no_beef' },
-      { emoji: '🦞', label: '不吃海鲜', desc: '海的味道不适合我', value: 'no_seafood' },
-      { emoji: '✅', label: '都可以吃', desc: '我是美食界的全能选手', value: 'all_ok' },
+      { emoji: '⚡', label: '轻松吃完就走', desc: '简单干脆，吃好就行', value: 'fast' },
+      { emoji: '🌙', label: '慢慢吃，多聊聊', desc: '不着急，把话聊完', value: 'slow' },
     ]
-  }
+  },
+  {
+    id: 'food_restrict',
+    number: '—',
+    text: '有没有忌口？',
+    sub: '（提前说，省得点菜犯难）',
+    segment: 'food',
+    options: [
+      { emoji: '🐄', label: '不吃牛肉', desc: '', value: 'no_beef' },
+      { emoji: '🦞', label: '不吃海鲜', desc: '', value: 'no_seafood' },
+      { emoji: '✅', label: '都可以', desc: '什么都能吃', value: 'all_ok' },
+    ]
+  },
+
+  // ── 咖啡+饭的第二段（只问口味+忌口，不重复节奏）──
+  {
+    id: 'second_cuisine',
+    number: '—',
+    text: '接下来吃饭，口味方向？',
+    sub: '（喝完咖啡，去哪儿吃）',
+    segment: 'second_food',
+    options: [
+      { emoji: '🍣', label: '日料 / 和食', desc: '刺身、寿司或烤肉', value: 'japanese' },
+      { emoji: '🦆', label: '北京菜 / 烤鸭', desc: '本地风味，有腔调', value: 'beijing' },
+      { emoji: '🥗', label: '清淡 / 江南 / 粤菜', desc: '吃得清爽', value: 'light' },
+      { emoji: '🌶️', label: '微辣 / 川湘 / 泰', desc: '有点刺激，但不过分', value: 'spicy' },
+    ]
+  },
+  {
+    id: 'second_restrict',
+    number: '—',
+    text: '有没有忌口？',
+    sub: '（再问一次确认一下）',
+    segment: 'second_food',
+    options: [
+      { emoji: '🐄', label: '不吃牛肉', desc: '', value: 'no_beef' },
+      { emoji: '🦞', label: '不吃海鲜', desc: '', value: 'no_seafood' },
+      { emoji: '✅', label: '都可以', desc: '什么都能吃', value: 'all_ok' },
+    ]
+  },
 ];
 
-// ── 餐厅数据（按口味分类，Q1答案决定候选池）──
-// category: meat=肉食 | light=清淡 | japanese=日料 | spicy=微辣
+// ══ 咖啡馆数据 ══
+const cafeDB = [
+  {
+    name: '星巴克（五道口购物中心店）',
+    tags: ['大众首选', '五道口', '稳定可靠'],
+    price: '人均 ¥45',
+    distance: '海淀区成府路28号五道口购物中心1层，打车约 10 分钟',
+    address: '海淀区成府路28号五道口购物中心1层',
+    reason: '不用解释、不用踩雷，进门就能坐下聊——有时候不折腾反而是最好的选择。五道口购物中心内，逛街也方便。',
+    scores: { quiet: 2, lively: 2, unique: 1, short: 3, long: 2, flexible: 3 }
+  },
+  {
+    name: 'WDK Coffee',
+    tags: ['精品独立', '五道口', '有格调'],
+    price: '人均 ¥45',
+    distance: '海淀区成府路28号五道口购物中心1层101室，打车约 10 分钟',
+    address: '海淀区成府路28号五道口购物中心1层101室',
+    reason: '五道口购物中心里的独立精品咖啡，设计感强，出品稳定。购物中心里聊天方便，聊完想逛就逛。',
+    scores: { quiet: 1, lively: 2, unique: 3, short: 3, long: 1, flexible: 2 }
+  },
+  {
+    name: 'Manner Coffee',
+    tags: ['精品连锁', '实惠', '五道口'],
+    price: '人均 ¥30',
+    distance: '海淀区成府路28号五道口购物中心1层L1-04，打车约 10 分钟',
+    address: '海淀区成府路28号五道口购物中心1层L1-04',
+    reason: '出品稳定、性价比高的精品咖啡连锁，点完就能找地方坐下聊，不复杂，挺自在。',
+    scores: { quiet: 2, lively: 2, unique: 2, short: 3, long: 2, flexible: 3 }
+  },
+  {
+    name: '雕刻时光（魏公村店）',
+    tags: ['文艺地标', '书香氛围', '有历史'],
+    price: '人均 ¥50',
+    distance: '海淀区魏公村路7号（理工大学附近），打车约 8 分钟',
+    address: '海淀区魏公村路7号',
+    reason: '北京高校区文艺咖啡馆地标，书架、木桌、昏黄灯光，开了几十年。适合坐很久、聊很多，文艺气息自然不做作。',
+    scores: { quiet: 3, lively: 1, unique: 2, short: 1, long: 3, flexible: 2 }
+  },
+  {
+    name: '杳·SPEAKEASY BAR',
+    tags: ['Speakeasy', '文青氛围', '五道口'],
+    price: '人均 ¥80',
+    distance: '海淀区成府路华清商务会馆17层1707，步行约 15 分钟',
+    address: '海淀区成府路华清商务会馆17层1707',
+    reason: '隐秘在华清高层的 speakeasy 风格酒吧，清北圈学生聚集地。白天可以喝咖啡，氛围感和话题都不会缺。',
+    scores: { quiet: 0, lively: 3, unique: 3, short: 2, long: 3, flexible: 3 }
+  },
+  {
+    name: '六月花园',
+    tags: ['复古花园', '特色设计', '文艺'],
+    price: '人均 ¥39',
+    distance: '海淀区中关村东路16号院龙湖唐宁ONE 1层A123，打车约 10 分钟',
+    address: '海淀区中关村东路16号院龙湖唐宁ONE 1层A123',
+    reason: '进门之后别有洞天——木质桌椅、复古摆件、鲜花，光线很美。不是那种让人噤声的安静，聊天聊到忘记时间很正常。',
+    scores: { quiet: 1, lively: 2, unique: 3, short: 2, long: 3, flexible: 3 }
+  },
+  {
+    name: 'Metal Hands 铁手咖啡',
+    tags: ['独立精品', '文艺', '有设计感'],
+    price: '人均 ¥50',
+    distance: '海淀区中关村南三街18号17幢1层109，打车约 10 分钟',
+    address: '海淀区中关村南三街18号17幢1层109',
+    reason: '独立精品咖啡馆，空间有格调，来这里的人本身就有点意思。适合想找个不一样的地方聊天的人。',
+    scores: { quiet: 2, lively: 2, unique: 3, short: 2, long: 2, flexible: 2 }
+  },
+];
+
+// ══ 餐厅数据 ══
 const restaurantDB = {
 
-  // ── 日料控 ──
   japanese: [
     {
-      name: '将太无二（中关村店）',
-      tags: ['高档日料', '精致', '私密包间'],
+      name: '滨寿司',
+      tags: ['精致日料', '领展广场', '慢节奏'],
       price: '人均 ¥180',
-      distance: '步行约 18 分钟 / 打车约 7 分钟',
-      address: '中关村广场购物中心 B2',
-      reason: '北京口碑最稳的精品日料连锁，刺身新鲜，包间安静，服务周到。约会首选——吃完绝对有续集。',
-      scores: { romantic: 3, casual: 1, quiet: 3, fast: 1, slow: 3, no_beef: 3, no_seafood: -4, all_ok: 3 }
+      distance: '海淀区丹棱街甲1号中关村领展广场5层501-03，步行约 10 分钟',
+      address: '海淀区丹棱街甲1号中关村领展广场5层501-03',
+      reason: '北大附近最近的正经日料——刺身新鲜，出品认真。领展广场环境好，吃完可以随便走走，不用着急散。',
+      scores: { fast: 1, slow: 3, no_beef: 3, no_seafood: -5, all_ok: 3 }
     },
     {
-      name: '居酒屋（学清路店）',
-      tags: ['居酒屋', '轻松', '氛围感'],
-      price: '人均 ¥130',
-      distance: '步行约 14 分钟 / 打车约 6 分钟',
-      address: '学清路，圣熙八号对面',
-      reason: '正宗居酒屋风格，昏黄暖灯，烤鸡肉棒和海鲜锅是招牌。下午五点开门，适合晚饭慢慢喝、慢慢聊。',
-      scores: { romantic: 2, casual: 3, quiet: 1, fast: 1, slow: 3, no_beef: 3, no_seafood: -2, all_ok: 2 }
-    },
-    {
-      name: '寿司道场（五道口店）',
-      tags: ['寿司', '精致', '性价比'],
-      price: '人均 ¥110',
-      distance: '步行约 16 分钟 / 打车约 6 分钟',
-      address: '五道口东王庄路二楼',
-      reason: '进口鳗鱼饭是一绝（需提前预订），花式寿司食材新鲜，环境清爽。想吃日料又不想花太多，这家刚刚好。',
-      scores: { romantic: 1, casual: 3, quiet: 2, fast: 2, slow: 2, no_beef: 3, no_seafood: -3, all_ok: 2 }
-    },
-    {
-      name: '叙叙苑（五道口华联店）',
-      tags: ['日式烤肉', '精致', '氛围好'],
-      price: '人均 ¥160',
-      distance: '步行约 15 分钟 / 打车约 6 分钟',
-      address: '五道口华联购物中心',
-      reason: '日式精品烤肉，和牛搭配时令蔬菜，环境雅致不嘈杂。烤肉+清酒，两个人聊起来根本停不下来。',
-      scores: { romantic: 2, casual: 2, quiet: 2, fast: 2, slow: 2, no_beef: -4, no_seafood: 3, all_ok: 2 }
-    }
-  ],
-
-  // ── 肉食主义者 ──
-  meat: [
-    {
-      name: '花家怡园（中关村店）',
-      tags: ['北京菜', '四合院', '浪漫'],
+      name: '原心食堂·酒屋',
+      tags: ['日式酒屋', '中关村', '氛围好'],
       price: '人均 ¥150',
-      distance: '步行约 20 分钟 / 打车约 8 分钟',
-      address: '中关村大街附近',
-      reason: '老北京四合院改造，灯光昏黄，私密感极强。烤鸭、酱肘子精致不腻，适合慢慢吃、慢慢聊，回忆值拉满。',
-      scores: { romantic: 3, casual: 1, quiet: 2, fast: 1, slow: 3, no_beef: 2, no_seafood: 2, all_ok: 2 }
+      distance: '海淀区中关村海淀大街e世界C座，步行约 12 分钟',
+      address: '海淀区中关村海淀大街e世界C座',
+      reason: '日式酒屋风格，暖灯昏黄，边吃边聊节奏自然。中关村e世界附近，交通方便，不用担心找地方。',
+      scores: { fast: 2, slow: 2, no_beef: -2, no_seafood: 2, all_ok: 3 }
     },
     {
-      name: '那家小馆（中关村店）',
-      tags: ['京菜私房', '安静', '精致'],
+      name: 'Bada Kitchen',
+      tags: ['日式家庭料理', '温馨', '蛋包饭'],
       price: '人均 ¥130',
-      distance: '步行约 18 分钟 / 打车约 7 分钟',
-      address: '中关村商圈',
-      reason: '低调的京菜私房菜馆，环境安静，能好好说话。酱牛肉、炙子烤肉是招牌，不重口、有档次，适合认真约会。',
-      scores: { romantic: 2, casual: 2, quiet: 3, fast: 1, slow: 3, no_beef: -3, no_seafood: 2, all_ok: 2 }
+      distance: '海淀区知春里甲10号誉德商务楼1层，步行约 15 分钟',
+      address: '海淀区知春里甲10号誉德商务楼1层',
+      reason: '海淀少有的日式家庭餐厅风格，环境温馨。蛋包饭和豆腐沙拉是招牌，北大老学姐反复回去的那种。',
+      scores: { fast: 1, slow: 3, no_beef: 3, no_seafood: 1, all_ok: 3 }
     },
-    {
-      name: '大董烤鸭（中关村店）',
-      tags: ['烤鸭', '精致京菜', '高档'],
-      price: '人均 ¥200',
-      distance: '步行约 22 分钟 / 打车约 9 分钟',
-      address: '中关村广场附近',
-      reason: '北京最有腔调的烤鸭——酥不腻、皮脆肉嫩，装盘像艺术品。带她来这里，这顿饭她会记很久。',
-      scores: { romantic: 3, casual: 0, quiet: 2, fast: 1, slow: 3, no_beef: 2, no_seafood: 2, all_ok: 3 }
-    },
-    {
-      name: '赤坂亭（五道口店）',
-      tags: ['日式烤肉', '高档', '私密'],
-      price: '人均 ¥180',
-      distance: '步行约 15 分钟 / 打车约 6 分钟',
-      address: '五道口商圈',
-      reason: '精品日式烤肉，分餐制、安静私密，和牛在炭火上滋滋作响。适合想营造浪漫氛围又不想太正式的约会。',
-      scores: { romantic: 3, casual: 1, quiet: 2, fast: 2, slow: 2, no_beef: -4, no_seafood: 3, all_ok: 2 }
-    }
   ],
 
-  // ── 清淡派 ──
+  beijing: [
+    {
+      name: '大董（融科店）',
+      tags: ['高端烤鸭', '艺术摆盘', '精致'],
+      price: '人均 ¥300',
+      distance: '海淀区科学院南路2号融科资讯中心C座1层，打车约 12 分钟',
+      address: '海淀区科学院南路2号融科资讯中心C座1层',
+      reason: '北京最有腔调的烤鸭——酥不腻、皮脆肉嫩，装盘像艺术品。来这里不用担心聊天话题，菜本身就够聊的了。',
+      scores: { fast: 1, slow: 3, no_beef: 2, no_seafood: 2, all_ok: 3 }
+    },
+    {
+      name: '局气',
+      tags: ['北京菜', '有腔调', '文艺感'],
+      price: '人均 ¥150',
+      distance: '海淀区北四环中路五道口购物中心D座6层L6-05B，打车约 10 分钟',
+      address: '海淀区北四环中路五道口购物中心D座6层L6-05B',
+      reason: '北京菜做得有腔调，门脸装修带着老北京的劲儿，菜品接地气不失格调。五道口购物中心内，位置方便。',
+      scores: { fast: 2, slow: 2, no_beef: 1, no_seafood: 2, all_ok: 3 }
+    },
+    {
+      name: '小吊梨汤',
+      tags: ['京味儿', '特色饮品', '轻松'],
+      price: '人均 ¥120',
+      distance: '海淀区科学院南路2号院1号楼融科资讯大厦B2，打车约 12 分钟',
+      address: '海淀区科学院南路2号院1号楼融科资讯大厦B2',
+      reason: '以招牌梨汤出名的京味儿餐厅，菜品清爽不油腻，环境有老北京氛围感。适合随意吃一顿，不用想太多。',
+      scores: { fast: 2, slow: 2, no_beef: 2, no_seafood: 2, all_ok: 3 }
+    },
+  ],
+
   light: [
     {
-      name: '金鼎轩（知春路店）',
-      tags: ['粤菜', '清淡健康', '安静'],
-      price: '人均 ¥95',
-      distance: '步行约 8 分钟 / 打车约 4 分钟',
-      address: '知春路地铁站附近',
-      reason: '粤菜清淡不油腻，环境雅致，说话不用扯着嗓子。价格亲民但不失档次——不贵但有面子，适合第一次约会。',
-      scores: { romantic: 1, casual: 2, quiet: 3, fast: 2, slow: 2, no_beef: 2, no_seafood: -1, all_ok: 2 }
+      name: '蔡澜港式点心',
+      tags: ['港式点心', '清淡', '精致'],
+      price: '人均 ¥120',
+      distance: '海淀区中关村大融城东区B2层，步行约 15 分钟',
+      address: '海淀区中关村大融城东区B2层',
+      reason: '蔡澜出品的港式点心，食材新鲜，口味清淡不油腻。环境安静，说话不用扯着嗓子，适合认真聊天的饭局。',
+      scores: { fast: 2, slow: 2, no_beef: 2, no_seafood: -1, all_ok: 3 }
     },
     {
-      name: '新荣记（中关村店）',
-      tags: ['台州菜', '精致', '米其林'],
-      price: '人均 ¥220',
-      distance: '步行约 22 分钟 / 打车约 9 分钟',
-      address: '中关村广场',
-      reason: '米其林推荐餐厅，台州风味，食材极新鲜无腥味。环境低调奢华，想给她留下深刻印象，就来这里。',
-      scores: { romantic: 3, casual: 0, quiet: 3, fast: 0, slow: 3, no_beef: 3, no_seafood: -5, all_ok: 3 }
-    },
-    {
-      name: '京兆尹',
-      tags: ['精品素食', '文艺', '禅意'],
+      name: '悦览港味',
+      tags: ['港式粤菜', '清淡', '购物中心'],
       price: '人均 ¥110',
-      distance: '步行约 20 分钟 / 打车约 8 分钟',
-      address: '五道口附近',
-      reason: '精致素食，不是苦行僧风格，是真的好吃。环境超文艺，适合气质清新的约会——聊起来根本停不下来。',
-      scores: { romantic: 2, casual: 3, quiet: 2, fast: 1, slow: 3, no_beef: 3, no_seafood: 3, all_ok: 2 }
+      distance: '海淀区中关村大街19号新中关购物中心L4层L422，步行约 15 分钟',
+      address: '海淀区中关村大街19号新中关购物中心L4层L422',
+      reason: '港式粤菜，清淡不腻，环境舒适。新中关购物中心内，吃完想逛也方便，节奏随意。',
+      scores: { fast: 2, slow: 2, no_beef: 2, no_seafood: -1, all_ok: 3 }
     },
     {
-      name: '中关村皇冠假日·红轩中餐厅',
-      tags: ['酒店餐厅', '粤菜', '正式'],
-      price: '人均 ¥180',
-      distance: '步行约 12 分钟 / 打车约 5 分钟',
-      address: '知春路106号太平洋国际大厦2楼',
-      reason: '五星酒店出品，粤菜功底扎实，装修精致，服务无可挑剔。想要那种"今晚不一样"的感觉，就订这里。',
-      scores: { romantic: 3, casual: 0, quiet: 3, fast: 1, slow: 3, no_beef: 2, no_seafood: 1, all_ok: 2 }
-    }
+      name: 'Wagas 沃歌斯',
+      tags: ['健康轻食', '西式', '五道口'],
+      price: '人均 ¥100',
+      distance: '海淀区成府路28号五道口购物中心1层，打车约 10 分钟',
+      address: '海淀区成府路28号五道口购物中心1层',
+      reason: '沙拉、三明治、健康碗，吃完不会撑，适合边吃边聊不被食物抢戏的那种饭局。',
+      scores: { fast: 3, slow: 1, no_beef: 3, no_seafood: 3, all_ok: 3 }
+    },
   ],
 
-  // ── 微辣爱好者 ──
   spicy: [
     {
-      name: '鹿港小镇（五道口店）',
-      tags: ['台湾菜', '文艺', '轻松'],
+      name: '泰芮珠 Terre Rouge',
+      tags: ['泰餐', '氛围好', '大融城'],
+      price: '人均 ¥150',
+      distance: '海淀区中关村大融城西区LG2层29号，步行约 15 分钟',
+      address: '海淀区中关村大融城西区LG2层29号',
+      reason: '泰式风味正宗，冬阴功汤和绿咖喱微辣够香。大融城环境好，吃完还可以随意逛逛，不用着急走。',
+      scores: { fast: 2, slow: 2, no_beef: 2, no_seafood: -2, all_ok: 3 }
+    },
+    {
+      name: '台巷里·台湾菜',
+      tags: ['台湾菜', '轻松随意', '有特色'],
       price: '人均 ¥100',
-      distance: '步行约 15 分钟 / 打车约 6 分钟',
-      address: '五道口商圈',
-      reason: '台湾风味，三杯鸡、盐酥鸡微辣鲜香，环境台式小清新。氛围轻松不拘谨，是那种能聊到忘了时间的地方。',
-      scores: { romantic: 1, casual: 3, quiet: 2, fast: 2, slow: 2, no_beef: 2, no_seafood: 2, all_ok: 2 }
+      distance: '海淀区成府路28号五道口购物中心5层，打车约 10 分钟',
+      address: '海淀区成府路28号五道口购物中心5层',
+      reason: '台湾风味，担仔面是招牌，微辣鲜香，环境台式小清新。氛围轻松，容易聊到忘记时间。',
+      scores: { fast: 2, slow: 2, no_beef: 2, no_seafood: 2, all_ok: 3 }
     },
     {
-      name: '泰芮珠（中关村大融城）',
-      tags: ['泰国菜', '北京首店', '时尚'],
-      price: '人均 ¥130',
-      distance: '步行约 20 分钟 / 打车约 8 分钟',
-      address: '中关村ART PARK大融城',
-      reason: '北京首店，泰式风味正宗，冬阴功汤和绿咖喱微辣够香。大融城屋顶公园环境很出片，约会加分项。',
-      scores: { romantic: 2, casual: 3, quiet: 1, fast: 2, slow: 2, no_beef: 2, no_seafood: 1, all_ok: 2 }
+      name: 'SAME SIAM 热啊',
+      tags: ['泰餐', '北大周边传奇', '性价比高'],
+      price: '人均 ¥80',
+      distance: '海淀区丹棱街甲1号中关村领展购物广场4层401，步行约 10 分钟',
+      address: '海淀区丹棱街甲1号中关村领展购物广场4层401',
+      reason: '北大代代相传的泰餐老店，性价比北京能打。烤猪颈肉、柠檬香叶鸡必点——微辣鲜香，氛围轻松，很容易聊到忘记时间。',
+      scores: { fast: 2, slow: 2, no_beef: 3, no_seafood: -2, all_ok: 3 }
     },
-    {
-      name: '望京小腰精品烤串（知春路店）',
-      tags: ['精品烤串', '轻松', '有趣'],
-      price: '人均 ¥90',
-      distance: '步行约 10 分钟 / 打车约 5 分钟',
-      address: '知春路商圈',
-      reason: '不是路边摊那种——精品烤串，环境时尚，微辣小腰是招牌。烤串配小酒，话匣子自然就开了。',
-      scores: { romantic: 0, casual: 3, quiet: 0, fast: 3, slow: 1, no_beef: -3, no_seafood: 2, all_ok: 2 }
-    },
-    {
-      name: '阿金大白（中关村大融城）',
-      tags: ['创意中餐', '微辣', '新潮'],
-      price: '人均 ¥120',
-      distance: '步行约 20 分钟 / 打车约 8 分钟',
-      address: '中关村ART PARK大融城',
-      reason: '北京首店，创意川湘融合菜，微辣鲜香不刺激。环境新潮，是那种能让约会话题源源不断的地方。',
-      scores: { romantic: 1, casual: 3, quiet: 1, fast: 2, slow: 2, no_beef: 1, no_seafood: 2, all_ok: 2 }
-    }
   ]
 };
 
-// ── 状态 ──
+// ══ 状态 ══
+let mode = null;           // 'coffee' | 'food' | 'coffee_food'
+let activeQuestions = [];  // 当前路线的题目序列
 let current = 0;
-let answers = [];
-let selected = null;
+let answers = {};          // { questionId: value }
+let chosenCafe = null;
 let chosenRestaurant = null;
+let phase = 'quiz';        // 'quiz' | 'second_quiz'（咖啡+饭的第二段问题）
 
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -608,150 +766,284 @@ function show(id) {
 
 function startQuiz() {
   current = 0;
-  answers = [];
+  answers = {};
+  chosenCafe = null;
+  chosenRestaurant = null;
+  phase = 'quiz';
+  // 先加载前两题（时间段 + 活动类型），选完活动类型后再确定完整路线
+  activeQuestions = [ALL_QUESTIONS[0], ALL_QUESTIONS[1]];
   show('quiz');
   renderQuestion();
 }
 
-function renderQuestion() {
-  const q = questions[current];
-  const pct = Math.round(((current + 1) / questions.length) * 100);
+function buildQuestionList(selectedMode) {
+  const q = (id) => ALL_QUESTIONS.find(q => q.id === id);
+  if (selectedMode === 'coffee') {
+    return [q('time_slot'), q('mode'), q('cafe_vibe'), q('cafe_duration')];
+  } else if (selectedMode === 'food') {
+    return [q('time_slot'), q('mode'), q('food_cuisine'), q('food_pace'), q('food_restrict')];
+  } else { // coffee_food
+    return [q('time_slot'), q('mode'), q('cafe_vibe'), q('cafe_duration')];
+  }
+}
 
-  document.getElementById('prog-text').textContent = `第 ${current + 1} 题 / 共 ${questions.length} 题`;
+function buildSecondQuestions() {
+  const q = (id) => ALL_QUESTIONS.find(q => q.id === id);
+  return [q('second_cuisine'), q('second_restrict')];
+}
+
+function renderQuestion() {
+  const q = activeQuestions[current];
+  const total = activeQuestions.length;
+  const pct = Math.round(((current + 1) / total) * 100);
+
+  document.getElementById('prog-text').textContent = `第 ${current + 1} 题 / 共 ${total} 题`;
   document.getElementById('prog-pct').textContent = pct + '%';
   document.getElementById('prog-fill').style.width = pct + '%';
-  document.getElementById('q-number').textContent = 'QUESTION ' + q.number;
+
+  // 动态设置题号
+  const num = String(current + 1).padStart(2, '0');
+  document.getElementById('q-number').textContent = 'QUESTION ' + num;
   document.getElementById('q-text').textContent = q.text;
   document.getElementById('q-sub').textContent = q.sub;
 
   const container = document.getElementById('options');
   container.innerHTML = '';
-  selected = null;
-  document.getElementById('btn-next').classList.remove('ready');
+  const btn = document.getElementById('btn-next');
+  btn.classList.remove('ready');
 
-  q.options.forEach((opt, i) => {
+  q.options.forEach((opt) => {
     const div = document.createElement('div');
     div.className = 'option';
     div.innerHTML = `
       <div class="opt-emoji">${opt.emoji}</div>
       <div class="opt-text">
         <div class="opt-label">${opt.label}</div>
-        <div class="opt-desc">${opt.desc}</div>
+        ${opt.desc ? `<div class="opt-desc">${opt.desc}</div>` : ''}
       </div>
       <div class="opt-check"></div>
     `;
-    div.onclick = () => selectOption(div, opt.value, i);
+    div.onclick = () => selectOption(div, q.id, opt.value);
     container.appendChild(div);
   });
 
-  // 最后一题改按钮文字
-  const btn = document.getElementById('btn-next');
-  btn.textContent = current === questions.length - 1 ? '查看结果 ✨' : '下一题 →';
+  const isLast = current === activeQuestions.length - 1;
+  if (phase === 'second_quiz') {
+    btn.textContent = isLast ? '查看餐厅推荐 ✨' : '下一题 →';
+  } else {
+    btn.textContent = isLast ? '查看结果 ✨' : '下一题 →';
+  }
 }
 
-function selectOption(el, value, idx) {
+function selectOption(el, qId, value) {
   document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
-  selected = value;
+  answers[qId] = value;
+
+  // 选完活动类型后，立即确定完整题目序列并更新进度条
+  if (qId === 'mode') {
+    mode = value;
+    activeQuestions = buildQuestionList(value);
+    const total = activeQuestions.length;
+    // current 此时是1（第二题），重新计算进度
+    const pct = Math.round(((current + 1) / total) * 100);
+    document.getElementById('prog-text').textContent = `第 ${current + 1} 题 / 共 ${total} 题`;
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('prog-fill').style.width = pct + '%';
+  }
+
   document.getElementById('btn-next').classList.add('ready');
 }
 
 function nextQuestion() {
-  if (!selected) return;
-  answers.push({ q: questions[current].text, a: selected, label: getLabel(current, selected) });
+  if (!answers[activeQuestions[current].id]) return;
   current++;
-  if (current < questions.length) {
+  if (current < activeQuestions.length) {
     renderQuestion();
   } else {
     showLoading();
   }
 }
 
-function getLabel(qIdx, value) {
-  const opt = questions[qIdx].options.find(o => o.value === value);
-  return opt ? opt.label : value;
-}
-
 function showLoading() {
   show('loading');
-  setTimeout(() => showResult(), 2200);
+  setTimeout(() => showResult(), 1800);
 }
 
 function showResult() {
-  // Q1答案决定品类池，Q2-Q4在池内打分排序
-  const cuisine = answers[0] ? answers[0].a : 'light';
-  const pool = restaurantDB[cuisine] || restaurantDB.light;
+  // 重置
+  const coffeeSection = document.getElementById('coffee-section');
+  const foodSection = document.getElementById('food-section');
+  const btnContinue = document.getElementById('btn-continue');
+  const btnConfirm = document.getElementById('btn-confirm');
+  const divider = document.getElementById('food-section-divider');
 
-  const scored = pool.map(r => {
-    let score = 0;
-    answers.slice(1).forEach(a => { score += (r.scores[a.a] || 0); });
-    // 剔除禁忌分过低的（如不吃海鲜但推了海鲜店）
-    return { ...r, score };
-  }).filter(r => r.score > -3).sort((a, b) => b.score - a.score);
+  coffeeSection.style.display = 'none';
+  foodSection.style.display = 'none';
+  btnContinue.style.display = 'none';
+  btnContinue.classList.remove('ready');
+  btnConfirm.style.display = 'none';
+  btnConfirm.classList.remove('ready');
+  btnConfirm.textContent = '就去这儿！';
+  btnConfirm.style.background = '';
+  btnConfirm.style.boxShadow = '';
+  const timeLabels = { afternoon: '午后 12–15点', evening: '下午 15–18点', night: '傍晚 18点以后' };
+  const timeStr = timeLabels[answers['time_slot']] || '';
+  document.getElementById('result-footer').innerHTML =
+    `🕐 明天${timeStr}　📍 北大周边 5 km 范围内<br>出发前建议确认营业时间`;
 
-  const picks = scored.slice(0, 3);
+  if (mode === 'coffee') {
+    showCafeResults();
+    document.getElementById('result-emoji').textContent = '☕';
+    document.getElementById('result-title').textContent = '找到了';
+    document.getElementById('result-sub').textContent = '这几个咖啡馆不错';
+    coffeeSection.style.display = 'block';
+    btnContinue.style.display = 'none';
+    // 咖啡选好后直接显示确认按钮
+    btnConfirm.style.display = 'block';
 
-  const ranks = ['🥇 最佳推荐', '🥈 备选之选', '🥉 也不错哦'];
-  const cards = document.getElementById('cards');
-  cards.innerHTML = '';
+  } else if (mode === 'food') {
+    showFoodResults();
+    document.getElementById('result-emoji').textContent = '🍜';
+    document.getElementById('result-title').textContent = '找到了';
+    document.getElementById('result-sub').textContent = '这几家馆子不错';
+    foodSection.style.display = 'block';
+    divider.style.display = 'none';
+    btnConfirm.style.display = 'block';
 
-  picks.forEach((r, i) => {
-    const tagColors = ['tag-pink', 'tag-green', 'tag-blue'];
-    const tagsHtml = r.tags.map((t, ti) => `<span class="tag ${tagColors[ti % 3]}">${t}</span>`).join('');
-    const div = document.createElement('div');
-    div.className = 'restaurant-card';
-    div.innerHTML = `
-      <div class="card-select-badge">✓</div>
-      <div class="card-rank">${ranks[i]}</div>
-      <div class="card-name">${r.name}</div>
-      <div class="card-tags">${tagsHtml}</div>
-      <div class="card-info">
-        <div class="info-row"><span class="info-icon">💰</span><span class="info-label">人均</span><span class="info-val">${r.price}</span></div>
-        <div class="info-row"><span class="info-icon">🚶</span><span class="info-label">距离</span><span class="info-val">${r.distance}</span></div>
-        <div class="info-row"><span class="info-icon">📍</span><span class="info-label">位置</span><span class="info-val">${r.address}</span></div>
-      </div>
-      <div class="card-reason">💬 ${r.reason}</div>
-    `;
-    div.onclick = () => selectRestaurant(div, r);
-    cards.appendChild(div);
-    div.style.animation = `fadeIn 0.4s ease ${i * 0.15}s both`;
-  });
+  } else { // coffee_food — 先展示咖啡，选好后再展示餐厅
+    if (phase === 'second_quiz') {
+      // 第二段问题答完了，展示餐厅
+      showFoodResults();
+      document.getElementById('result-emoji').textContent = '🍜';
+      document.getElementById('result-title').textContent = '吃饭去哪儿';
+      document.getElementById('result-sub').textContent = '喝完咖啡，这几家不错';
+      coffeeSection.style.display = 'none';
+      foodSection.style.display = 'block';
+      divider.style.display = 'none';
+      btnConfirm.style.display = 'block';
+    } else {
+      showCafeResults();
+      document.getElementById('result-emoji').textContent = '☕';
+      document.getElementById('result-title').textContent = '先去哪儿喝咖啡';
+      document.getElementById('result-sub').textContent = '选好咖啡馆，再去找地方吃饭';
+      coffeeSection.style.display = 'block';
+      btnContinue.style.display = 'block';
+    }
+  }
 
   show('result');
 }
 
-function selectRestaurant(el, r) {
-  document.querySelectorAll('.restaurant-card').forEach(c => c.classList.remove('chosen'));
-  el.classList.add('chosen');
-  chosenRestaurant = r;
-  document.getElementById('btn-confirm').classList.add('ready');
+function showCafeResults() {
+  const vibe = answers['cafe_vibe'] || 'quiet';
+  const duration = answers['cafe_duration'] || 'flexible';
+
+  const scored = cafeDB.map(c => {
+    let score = (c.scores[vibe] || 0) + (c.scores[duration] || 0);
+    return { ...c, score };
+  }).sort((a, b) => b.score - a.score);
+
+  const picks = scored.slice(0, 3);
+  renderCards('coffee-cards', picks, 'cafe');
+}
+
+function showFoodResults() {
+  const cuisine = answers['food_cuisine'] || answers['second_cuisine'] || 'light';
+  const pace = answers['food_pace'] || 'slow';
+  const restrict = answers['food_restrict'] || answers['second_restrict'] || 'all_ok';
+  const pool = restaurantDB[cuisine] || restaurantDB.light;
+
+  const scored = pool.map(r => {
+    let score = (r.scores[pace] || 0) + (r.scores[restrict] || 0);
+    return { ...r, score };
+  }).filter(r => r.score > -3).sort((a, b) => b.score - a.score);
+
+  const picks = scored.slice(0, 3);
+  renderCards('food-cards', picks, 'food');
+}
+
+function renderCards(containerId, picks, type) {
+  const ranks = ['推荐', '备选', '也不错'];
+  const rankEmojis = ['🥇', '🥈', '🥉'];
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+
+  picks.forEach((item, i) => {
+    const tagColors = ['tag-warm', 'tag-green', 'tag-blue'];
+    const tagsHtml = item.tags.map((t, ti) => `<span class="tag ${tagColors[ti % 3]}">${t}</span>`).join('');
+    const div = document.createElement('div');
+    div.className = 'spot-card';
+    div.innerHTML = `
+      <div class="card-select-badge">✓</div>
+      <div class="card-rank">${rankEmojis[i]} ${ranks[i]}</div>
+      <div class="card-name">${item.name}</div>
+      <div class="card-tags">${tagsHtml}</div>
+      <div class="card-info">
+        <div class="info-row"><span class="info-icon">💰</span><span class="info-label">人均</span><span class="info-val">${item.price}</span></div>
+        <div class="info-row"><span class="info-icon">📍</span><span class="info-label">位置</span><span class="info-val">${item.distance}</span></div>
+      </div>
+      <div class="card-reason">💬 ${item.reason}</div>
+    `;
+    div.onclick = () => selectSpot(div, item, type);
+    container.appendChild(div);
+    div.style.animation = `fadeIn 0.4s ease ${i * 0.12}s both`;
+  });
+}
+
+function selectSpot(el, item, type) {
+  if (type === 'cafe') {
+    document.querySelectorAll('#coffee-cards .spot-card').forEach(c => c.classList.remove('chosen'));
+    el.classList.add('chosen');
+    chosenCafe = item;
+    if (mode === 'coffee') {
+      document.getElementById('btn-confirm').classList.add('ready');
+    } else {
+      document.getElementById('btn-continue').classList.add('ready');
+    }
+  } else {
+    document.querySelectorAll('#food-cards .spot-card').forEach(c => c.classList.remove('chosen'));
+    el.classList.add('chosen');
+    chosenRestaurant = item;
+    document.getElementById('btn-confirm').classList.add('ready');
+  }
+}
+
+function continueToFood() {
+  if (!chosenCafe) return;
+  // 进入第二阶段：问口味+忌口
+  phase = 'second_quiz';
+  current = 0;
+  activeQuestions = buildSecondQuestions();
+  show('quiz');
+  renderQuestion();
 }
 
 function confirmRestaurant() {
-  if (!chosenRestaurant) return;
   const btn = document.getElementById('btn-confirm');
+  const chosen = mode === 'coffee' ? chosenCafe : chosenRestaurant;
+  if (!chosen) return;
   btn.textContent = '发送中…';
   btn.classList.remove('ready');
-  sendEmail(chosenRestaurant);
+  sendEmail(chosen);
 }
 
-function sendEmail(r) {
-  const answerLines = answers.map(a => `• ${a.q}：${a.label}`).join('\n');
+function sendEmail(spot) {
   const now = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-
-  const body = `她选好了！🎉\n\n🍽️ 她选的餐厅：${r.name}\n💰 ${r.price}　🚶 ${r.distance}\n📍 ${r.address}\n\n📋 她的口味偏好：\n${answerLines}\n\n⏰ 提交时间：${now}`;
+  const answerLines = Object.entries(answers).map(([k, v]) => `• ${k}：${v}`).join('\n');
+  const body = `选好了！\n\n地点：${spot.name}\n${spot.price}　${spot.distance}\n\n选项记录：\n${answerLines}\n\n时间：${now}`;
 
   emailjs.send('service_uf5u9me', 'template_xa0xefc', {
     results: body,
     timestamp: now,
     answer_summary: answerLines,
-    restaurant_summary: `${r.name}（${r.price}，${r.distance}）`,
+    restaurant_summary: `${spot.name}（${spot.price}）`,
   }).then(() => {
     const btn = document.getElementById('btn-confirm');
-    btn.textContent = '✅ 已通知他啦！';
-    btn.style.background = 'linear-gradient(135deg, #34d399, #10b981)';
-    btn.style.boxShadow = '0 6px 20px rgba(52,211,153,0.35)';
-    document.querySelector('.result-footer').innerHTML = '💌 他已经收到你的选择了<br>等他来接你吧 😊';
+    btn.textContent = '✅ 已发送';
+    btn.style.background = 'linear-gradient(135deg, #4a7a28, #2d5016)';
+    btn.style.boxShadow = '0 6px 20px rgba(45,80,22,0.3)';
+    document.getElementById('result-footer').innerHTML = '已发送选择结果';
   }).catch(() => {
     const btn = document.getElementById('btn-confirm');
     btn.textContent = '发送失败，请重试';
